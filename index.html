@@ -116,52 +116,26 @@ h1{font-family:var(--title);font-weight:500;font-size:clamp(34px,4.4vw,60px);lin
 .play .a-in{animation:pop .6s cubic-bezier(.3,1.5,.5,1) var(--d,0s) both}
 .play .a-zoom{animation:zoom 6s ease-out var(--d,0s) both}
 .static .a-up,.static .a-fade,.static .a-in,.static .a-zoom{opacity:1;animation:none}
+.frame.on-air .replay{opacity:0}
 @keyframes up{from{opacity:0;transform:translateY(3cqw)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
 @keyframes zoom{from{opacity:0;transform:scale(1.08)}12%{opacity:1}to{opacity:1;transform:none}}
 
-/* S1 — dal 1955 */
-.s1 .illu{left:-12cqw;width:124cqw;bottom:30cqw}
-
-/* S2 — la cooperativa, la mappa */
-.s2 .map{position:absolute;left:50%;top:80cqw;height:64cqw;aspect-ratio:843/1400;translate:-50% 0;z-index:1}
-.s2 .map img{position:absolute;inset:0;width:100%;height:100%}
-.pin{position:absolute;width:3cqw;height:3cqw;margin:-1.5cqw 0 0 -1.5cqw;border-radius:50%;
-  background:var(--pa-oro);box-shadow:0 0 0 .8cqw var(--pa-campagna)}
-.pin span{position:absolute;top:50%;right:4.2cqw;transform:translateY(-50%);white-space:nowrap;font-family:var(--text);font-weight:600;
-  font-size:3.4cqw;color:var(--pa-campagna)}
-.s2 .three{position:absolute;left:8cqw;right:8cqw;bottom:13cqw;display:flex;justify-content:space-between;align-items:center;z-index:2}
-.s2 .three img{height:auto;display:block}
-
-/* S3 — Primoverde: foglia sopra, campagna sotto */
-.s3{background:linear-gradient(to bottom,var(--pa-foglia) 0 58%,var(--pa-campagna) 58% 100%)}
-.s3 .h{color:var(--pa-bianco)}
-.s3 .illu{left:50%;width:74cqw;top:58cqw;translate:-50% 0}
-.s3 .ttl{top:22cqw}
-
-/* S4 — Rossopregio: fondo oro, cerchio carne tagliato dal bordo */
-.s4 .disc{position:absolute;width:86cqw;aspect-ratio:1;border-radius:50%;background:var(--pa-carne);right:-50cqw;top:-40cqw;z-index:0}
-.s4 .ttl{right:30cqw}
-.s4 .illu{left:2cqw;width:96cqw;bottom:50cqw}
-
-/* S5 — Meridoro: fondo campagna, forma organica sabbia */
-.s5 .blob{position:absolute;left:-14cqw;right:-18cqw;top:62cqw;height:76cqw;background:var(--pa-sabbia);
-  border-radius:58% 42% 46% 54% / 52% 48% 52% 48%;z-index:0}
-.s5 .illu{left:10cqw;width:80cqw;top:70cqw}
-.s5 .lockup{bottom:11cqw}
-
-/* S6 — perché diventare soci */
-.s6 .illu{left:-10cqw;width:120cqw;bottom:30cqw}
-
-/* S7–S11 — i vantaggi */
+/* Riprese a tutto frame + velatura campagna per titoli e marchio */
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:var(--pa-notte)}
+.scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(0,73,40,.92) 0,rgba(0,73,40,.72) 30%,rgba(0,73,40,0) 56%,rgba(0,14,30,0) 72%,rgba(0,14,30,.62) 100%)}
+.foot{color:var(--pa-sabbia)}
+.s3 .h{color:var(--pa-foglia)}
+.s4 .scrim{background:linear-gradient(to bottom,rgba(141,25,38,.92) 0,rgba(141,25,38,.7) 28%,rgba(141,25,38,0) 54%,rgba(0,14,30,0) 70%,rgba(0,14,30,.62) 100%)}
 .vt .ttl{gap:3cqw}
 .vt .num{font-size:24cqw}
-.vt .illu{left:0;width:100cqw;bottom:30cqw}
-.ops{position:absolute;left:8cqw;right:8cqw;top:74cqw;display:flex;flex-direction:column;gap:4cqw;z-index:2}
-.op{display:grid;grid-template-columns:20cqw 1fr;align-items:center;gap:5cqw;border-top:.4cqw solid rgba(0,73,40,.25);padding-top:4cqw}
-.op img{width:100%;height:auto;display:block}
-.op b{font-family:var(--title);font-weight:600;font-size:7cqw;line-height:1;text-transform:uppercase;color:var(--pa-campagna)}
+.ops{position:absolute;left:8cqw;right:8cqw;bottom:36cqw;display:flex;flex-direction:column;gap:3cqw;z-index:2}
+.op{font-family:var(--title);font-weight:600;font-size:8cqw;line-height:1;text-transform:uppercase;color:var(--pa-sabbia);
+  border-top:.4cqw solid rgba(255,247,241,.5);padding-top:3cqw}
+.s11 .scrim{background:linear-gradient(to bottom,rgba(0,73,40,.92) 0,rgba(0,73,40,.6) 34%,rgba(0,73,40,.2) 50%,rgba(0,14,30,.55) 66%,rgba(0,14,30,.8) 100%)}
+.s12 .scrim{background:linear-gradient(to bottom,rgba(0,73,40,.94) 0,rgba(0,73,40,.86) 66%,rgba(0,73,40,.6) 82%,rgba(0,14,30,.7) 100%)}
 
 /* S12 — call to action */
 .s12 .ttl{gap:4cqw}
@@ -220,6 +194,7 @@ footer{padding:var(--pa-space-xl) 0 var(--pa-space-3xl);font-size:13px;color:var
   body.print-one .pdf-note p:last-child{font-size:12pt;white-space:pre-wrap}
   body.print-one .info{padding-top:0}
   body.print-one .frame{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.print-one .bg{display:none}
 }
 </style>
 </head>
@@ -228,13 +203,13 @@ footer{padding:var(--pa-space-xl) 0 var(--pa-space-3xl);font-size:13px;color:var
 <header class="masthead">
   <div class="wrap">
     <img class="logo-pa" src="assets/loghi/produttori-arborea-bianco.png" alt="Produttori Arborea">
-    <p class="eyebrow">Produttori Arborea · Campagna soci · Storyboard · Bozza 1</p>
+    <p class="eyebrow">Produttori Arborea · Campagna soci · Storyboard · Bozza 2 · con le riprese</p>
     <h1>Diventa socio: il video della campagna</h1>
-    <p class="sub">Il video per la campagna soci, costruito come quello dei punti vendita agrozootecnici: grafica animata e illustrazioni del design system, niente riprese. Identità corporate: fondo campagna in apertura e in chiusura, scene interne alternate su sabbia, i tre marchi ognuno nei suoi colori. La voce legge il testo della cooperativa parola per parola, mentre i testi a schermo lo riprendono in forma breve.</p>
+    <p class="sub">Il video per la campagna soci, costruito come quello dei punti vendita agrozootecnici, ma con le riprese della cooperativa a tutto schermo al posto delle illustrazioni. Solo inquadrature degli intervalli dell'elenco frame, nessuna ripetuta. Identità corporate: velatura campagna per titoli e marchio, chiusura su fondo campagna, i tre marchi ognuno nel suo colore. La voce legge il testo della cooperativa parola per parola, mentre i testi a schermo lo riprendono in forma breve.</p>
     <dl class="meta">
       <div><dt>Durata stimata</dt><dd>1:19 col testo integrale</dd></div>
       <div><dt>Formato</dt><dd>Verticale 9:16 · 1080×1920</dd></div>
-      <div><dt>Scene</dt><dd>13, in tre parti come il testo</dd></div>
+      <div><dt>Scene</dt><dd>13, in tre parti come il testo · 26 inquadrature</dd></div>
       <div><dt>Voce proposta</dt><dd>Simone Grimaldi, la stessa del video punti vendita</dd></div>
       <div><dt>Musica</dt><dd>Acustica strumentale, finale sul logo</dd></div>
     </dl>
@@ -245,8 +220,8 @@ footer{padding:var(--pa-space-xl) 0 var(--pa-space-3xl);font-size:13px;color:var
   <div class="wrap">
     <div class="cards">
       <div class="card"><h3>Il racconto</h3><p>Tre parti, come nel testo: chi siamo, con i tre marchi; perché diventare soci, un vantaggio per scena; come diventare soci, con i contatti. Chiude il marchio Produttori Arborea con i tre marchi sotto.</p></div>
-      <div class="card"><h3>La grafica</h3><p>Lo stesso linguaggio del video punti vendita: titoli Fredoka maiuscoli in alto a sinistra, marchio in piede, fondi pieni alternati, niente etichette a pillola. Ogni marchio di segmento compare col suo lockup e l'endorser in proporzione 1:5.</p></div>
-      <div class="card"><h3>Le illustrazioni</h3><p>Solo illustrazioni del design system, in una tinta sola per scena: ortofrutta con Primoverde, animali con Rossopregio e Meridoro, persone e campi per la cooperativa. Testi e marchi stanno nelle zone sicure di storie e reel.</p></div>
+      <div class="card"><h3>La grafica</h3><p>Lo stesso linguaggio del video punti vendita: titoli Fredoka maiuscoli in alto a sinistra, marchio in piede, fondi pieni alternati, niente etichette a pillola. Sulle riprese una velatura campagna tiene leggibili testi e marchio. Ogni marchio di segmento compare col suo lockup e l'endorser in proporzione 1:5.</p></div>
+      <div class="card"><h3>Le riprese</h3><p>Dai video della cooperativa, solo negli intervalli dell'elenco frame, con il marchio giusto per ogni scena. Escluse le riprese con il vecchio logo a coccarda e le altre già scartate per i video precedenti. Le orizzontali sono ritagliate in verticale, le più corte rallentate. Ogni frame qui sotto riproduce la sua clip.</p></div>
     </div>
   </div>
 </section>
@@ -265,20 +240,20 @@ footer{padding:var(--pa-space-xl) 0 var(--pa-space-3xl);font-size:13px;color:var
 <main class="board">
   <div class="wrap">
     <h2 class="sec-h">Scena per scena</h2>
-    <p class="sec-sub">Clic su un frame per rivedere l'animazione. I tempi sono stimati sulla lettura del testo: si fissano quando c'è la voce.</p>
+    <p class="sec-sub">Clic su un frame per rivedere clip e animazione. I tempi sono stimati sulla lettura del testo: si fissano quando c'è la voce.</p>
     <div class="grid" id="grid">
 
       <p class="part">Parte 1 · Chi siamo</p>
 
       <!-- 1 ─────────────────────────────────────────────────────────── -->
       <article class="beat">
-        <div class="frame s1" tabindex="0" role="button" aria-label="Scena 1, rivedi animazione">
+        <div class="frame s1 foot" style="background:url(assets/clips/sc01.jpg) center/cover" tabindex="0" role="button" aria-label="Scena 1, rivedi animazione">
           <div class="stage">
+            <video class="bg" src="assets/clips/sc01.mp4" poster="assets/clips/sc01.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video><span class="scrim"></span>
             <div class="ttl">
               <p class="num c-oro a-up count" style="--d:.2s" data-from="1900" data-to="1955" data-d=".3" data-t="1.6">1955</p>
               <p class="h a-up" style="--d:.9s">Al fianco di agricoltori e allevatori</p>
             </div>
-            <img class="illu fade-y a-zoom" style="--d:.4s" src="assets/img/campi-sabbia.png" alt="" aria-hidden="true">
             <img class="pa a-fade" style="--d:.4s" src="assets/loghi/produttori-arborea-bianco.png" alt="Produttori Arborea">
           </div>
           <span class="tc">1 · 0:00–0:05</span><span class="replay">↻ Rivedi</span>
@@ -288,24 +263,22 @@ footer{padding:var(--pa-space-xl) 0 var(--pa-space-3xl);font-size:13px;color:var
           <dl>
             <div><dt>A schermo</dt><dd>1955 · «Al fianco di agricoltori e allevatori» · marchio Produttori Arborea in piede</dd></div>
             <div><dt>Voce</dt><dd class="vo">Dal 1955, Produttori Arborea è al fianco di agricoltori e allevatori.</dd></div>
-            <div><dt>Regia</dt><dd>Fondo campagna. L'anno sale fino al 1955 in oro, poi entra il titolo. Sotto, il paesaggio di campi dell'illustrazione «campi», in sabbia, con un lento zoom all'indietro. Marchio della cooperativa in piede, bianco.</dd></div>
+            <div><dt>Regia</dt><dd>Foto d'archivio dal video «70 anni»: contadini nel grano, poi la stalla. Lento movimento di camera su ogni foto. L'anno sale fino al 1955 in oro, poi entra il titolo. Velatura campagna in alto per i testi, marchio della cooperativa in piede.</dd></div>
+            <div><dt>Riprese</dt><dd>70 anni, foto storiche 0:00–1:00 (0:00 e 0:39)</dd></div>
           </dl>
         </div>
       </article>
 
       <!-- 2 ─────────────────────────────────────────────────────────── -->
       <article class="beat">
-        <div class="frame s2 sabbia" tabindex="0" role="button" aria-label="Scena 2, rivedi animazione">
+        <div class="frame s2 foot" style="background:url(assets/clips/sc02.jpg) center/cover" tabindex="0" role="button" aria-label="Scena 2, rivedi animazione">
           <div class="stage">
+            <video class="bg" src="assets/clips/sc02.mp4" poster="assets/clips/sc02.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video><span class="scrim"></span>
             <div class="ttl">
               <p class="h a-up" style="--d:.2s">Una cooperativa per le aziende agricole e zootecniche</p>
               <p class="p a-up" style="--d:2.6s">Oggi in tutta l'isola, con tre brand.</p>
             </div>
-            <div class="map">
-              <img class="a-fade" style="--d:2.2s" src="assets/img/mappa-sardegna-campagna.png" alt="Illustrazione della Sardegna">
-              <i class="pin a-in" style="left:25.37%;top:62.39%;--d:3.4s"><span>Arborea</span></i>
-            </div>
-            <img class="pa a-fade" style="--d:.4s" src="assets/loghi/produttori-arborea.png" alt="Produttori Arborea">
+            <img class="pa a-fade" style="--d:.4s" src="assets/loghi/produttori-arborea-bianco.png" alt="Produttori Arborea">
           </div>
           <span class="tc">2 · 0:05–0:14</span><span class="replay">↻ Rivedi</span>
         </div>
@@ -314,19 +287,20 @@ footer{padding:var(--pa-space-xl) 0 var(--pa-space-3xl);font-size:13px;color:var
           <dl>
             <div><dt>A schermo</dt><dd>«Una cooperativa per le aziende agricole e zootecniche» · «Oggi in tutta l'isola, con tre brand.» · la Sardegna con Arborea</dd></div>
             <div><dt>Voce</dt><dd class="vo">Una cooperativa nata per sostenere il lavoro delle aziende agricole e zootecniche, che oggi opera in tutta l'isola attraverso tre brand:</dd></div>
-            <div><dt>Regia</dt><dd>Fondo sabbia. Titolo in campagna; su «in tutta l'isola» si disegna la Sardegna e si accende Arborea, dove nasce la cooperativa. I due punti di «tre brand» lanciano le tre scene seguenti.</dd></div>
+            <div><dt>Regia</dt><dd>Quattro inquadrature sulle parole della voce: Arborea dal drone, le mani che selezionano le patate («agricole»), l'agnellino («zootecniche»), la sede dall'alto su «in tutta l'isola».</dd></div>
+            <div><dt>Riprese</dt><dd>70 anni 1:35 · 70 anni 2:04 · Spot Fiberfeed 0:11 · 70 anni 2:28</dd></div>
           </dl>
         </div>
       </article>
 
       <!-- 3 ─────────────────────────────────────────────────────────── -->
       <article class="beat">
-        <div class="frame s3" tabindex="0" role="button" aria-label="Scena 3, rivedi animazione">
+        <div class="frame s3 foot" style="background:url(assets/clips/sc03.jpg) center/cover" tabindex="0" role="button" aria-label="Scena 3, rivedi animazione">
           <div class="stage">
+            <video class="bg" src="assets/clips/sc03.mp4" poster="assets/clips/sc03.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video><span class="scrim"></span>
             <div class="ttl">
               <p class="h a-up" style="--d:.3s">Il mondo dell'ortofrutta</p>
             </div>
-            <img class="illu a-up" style="--d:.6s" src="assets/img/pomodori-campagna.png" alt="" aria-hidden="true">
             <div class="lockup a-fade" style="--d:.2s">
               <img class="b" src="assets/loghi/primoverde-bianco.png" alt="Primoverde">
               <img class="e" src="assets/loghi/produttori-arborea-bianco.png" alt="Produttori Arborea">
@@ -339,23 +313,23 @@ footer{padding:var(--pa-space-xl) 0 var(--pa-space-3xl);font-size:13px;color:var
           <dl>
             <div><dt>A schermo</dt><dd>«Il mondo dell'ortofrutta» · pomodori · lockup Primoverde con endorser</dd></div>
             <div><dt>Voce</dt><dd class="vo">Primoverde, dedicato al mondo dell'ortofrutta.</dd></div>
-            <div><dt>Regia</dt><dd>Fondo a due toni della campagna Primoverde: foglia sopra, campagna sotto. Titolo bianco grande; i pomodori del DS, in campagna, stanno a cavallo dei due fondi. Il lockup Primoverde bianco compare già sul nome detto dalla voce.</dd></div>
+            <div><dt>Regia</dt><dd>La carota tirata fuori dalla terra, poi insalate e radicchio. Titolo in foglia, il colore di Primoverde; lockup Primoverde bianco con l'endorser in piede.</dd></div>
+            <div><dt>Riprese</dt><dd>70 anni 1:32 · 70 anni 2:42</dd></div>
           </dl>
         </div>
       </article>
 
       <!-- 4 ─────────────────────────────────────────────────────────── -->
       <article class="beat">
-        <div class="frame s4 oro" tabindex="0" role="button" aria-label="Scena 4, rivedi animazione">
+        <div class="frame s4 foot" style="background:url(assets/clips/sc04.jpg) center/cover" tabindex="0" role="button" aria-label="Scena 4, rivedi animazione">
           <div class="stage">
-            <span class="disc a-in" style="--d:.1s"></span>
+            <video class="bg" src="assets/clips/sc04.mp4" poster="assets/clips/sc04.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video><span class="scrim"></span>
             <div class="ttl">
               <p class="h a-up" style="--d:.3s">La filiera della carne bovina</p>
             </div>
-            <img class="illu a-up" style="--d:.7s" src="assets/img/limousine-carne.png" alt="" aria-hidden="true">
             <div class="lockup a-fade" style="--d:.2s;--lw:46cqw">
-              <img class="b" src="assets/loghi/rossopregio.png" alt="Rossopregio">
-              <img class="e" src="assets/loghi/produttori-arborea.png" alt="Produttori Arborea">
+              <img class="b" src="assets/loghi/rossopregio-bianco.png" alt="Rossopregio">
+              <img class="e" src="assets/loghi/produttori-arborea-bianco.png" alt="Produttori Arborea">
             </div>
           </div>
           <span class="tc">4 · 0:18–0:22</span><span class="replay">↻ Rivedi</span>
@@ -365,21 +339,21 @@ footer{padding:var(--pa-space-xl) 0 var(--pa-space-3xl);font-size:13px;color:var
           <dl>
             <div><dt>A schermo</dt><dd>«La filiera della carne bovina» · limousine · lockup Rossopregio con endorser</dd></div>
             <div><dt>Voce</dt><dd class="vo">Rossopregio, espressione della filiera della carne bovina.</dd></div>
-            <div><dt>Regia</dt><dd>Fondo oro con il grande cerchio carne tagliato dal bordo, come nelle campagne Rossopregio. Titolo in campagna; la limousine del DS in carne attraversa la tela. Lockup Rossopregio in carne, endorser in campagna.</dd></div>
+            <div><dt>Regia</dt><dd>I bovini alla mangiatoia, poi gli allevamenti dall'alto. Velatura carne in alto, il colore di Rossopregio; lockup Rossopregio bianco con l'endorser.</dd></div>
+            <div><dt>Riprese</dt><dd>Fonni 3:41 · Generico 0:40 (verticale)</dd></div>
           </dl>
         </div>
       </article>
 
       <!-- 5 ─────────────────────────────────────────────────────────── -->
       <article class="beat">
-        <div class="frame s5" tabindex="0" role="button" aria-label="Scena 5, rivedi animazione">
+        <div class="frame s5 foot" style="background:url(assets/clips/sc05.jpg) center/cover" tabindex="0" role="button" aria-label="Scena 5, rivedi animazione">
           <div class="stage">
-            <span class="blob a-fade" style="--d:.1s"></span>
+            <video class="bg" src="assets/clips/sc05.mp4" poster="assets/clips/sc05.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video><span class="scrim"></span>
             <div class="ttl">
               <p class="h c-oro a-up" style="--d:.3s">Agricoltura e zootecnia</p>
               <p class="p a-up" style="--d:2.6s">Mangimi, materie prime e servizi dedicati.</p>
             </div>
-            <img class="illu a-up" style="--d:.8s" src="assets/img/bovino-latte-campagna.png" alt="" aria-hidden="true">
             <div class="lockup a-fade" style="--d:.2s;--lw:56cqw">
               <img class="b" src="assets/loghi/meridoro.png" alt="Meridoro">
               <img class="e" src="assets/loghi/produttori-arborea-bianco.png" alt="Produttori Arborea">
@@ -392,7 +366,8 @@ footer{padding:var(--pa-space-xl) 0 var(--pa-space-3xl);font-size:13px;color:var
           <dl>
             <div><dt>A schermo</dt><dd>«Agricoltura e zootecnia» · «Mangimi, materie prime e servizi dedicati.» · bovina da latte · lockup Meridoro con endorser</dd></div>
             <div><dt>Voce</dt><dd class="vo">Meridoro, il punto di riferimento per l'agricoltura e la zootecnia, con mangimi, materie prime e servizi dedicati.</dd></div>
-            <div><dt>Regia</dt><dd>Fondo campagna con la grande forma organica sabbia delle campagne Meridoro; sopra, la bovina da latte del DS in campagna. Titolo in oro, riga di testo in sabbia. Lockup Meridoro in oro, endorser bianco.</dd></div>
+            <div><dt>Regia</dt><dd>Magazzino dei mangimi, sacchi Fiberfeed, il camion Meridoro, le mani nel fieno. Titolo in oro; lockup Meridoro in oro, endorser bianco.</dd></div>
+            <div><dt>Riprese</dt><dd>70 anni 2:05 · Generico 0:18 · Generico 0:34 · Spot Fiberfeed 0:09</dd></div>
           </dl>
         </div>
       </article>
@@ -401,14 +376,14 @@ footer{padding:var(--pa-space-xl) 0 var(--pa-space-3xl);font-size:13px;color:var
 
       <!-- 6 ─────────────────────────────────────────────────────────── -->
       <article class="beat">
-        <div class="frame s6" tabindex="0" role="button" aria-label="Scena 6, rivedi animazione">
+        <div class="frame s6 foot" style="background:url(assets/clips/sc06.jpg) center/cover" tabindex="0" role="button" aria-label="Scena 6, rivedi animazione">
           <div class="stage">
+            <video class="bg" src="assets/clips/sc06.mp4" poster="assets/clips/sc06.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video><span class="scrim"></span>
             <div class="ttl">
               <p class="h xl a-up" style="--d:.2s">Perché diventare soci?</p>
               <p class="p a-up" style="--d:1.6s">Più opportunità e vantaggi concreti per la propria attività.</p>
               <p class="k c-oro a-up" style="--d:6.4s">Cosa ti offriamo?</p>
             </div>
-            <img class="illu fade-y a-zoom" style="--d:.6s" src="assets/img/operatori2-sabbia.png" alt="" aria-hidden="true">
             <img class="pa a-fade" style="--d:.4s" src="assets/loghi/produttori-arborea-bianco.png" alt="Produttori Arborea">
           </div>
           <span class="tc">6 · 0:30–0:38</span><span class="replay">↻ Rivedi</span>
@@ -418,21 +393,22 @@ footer{padding:var(--pa-space-xl) 0 var(--pa-space-3xl);font-size:13px;color:var
           <dl>
             <div><dt>A schermo</dt><dd>«Perché diventare soci?» · «Più opportunità e vantaggi concreti per la propria attività.» · «Cosa ti offriamo?»</dd></div>
             <div><dt>Voce</dt><dd class="vo">Diventare socio di Produttori Arborea significa avere più opportunità e vantaggi concreti per la propria attività. Cosa ti offriamo?</dd></div>
-            <div><dt>Regia</dt><dd>Di nuovo campagna, il colore della cooperativa: si apre la seconda parte. La domanda è il titolo grande; sotto, l'allevatrice e l'allevatore dell'illustrazione «operatori», in sabbia. «Cosa ti offriamo?» entra in oro sulla domanda della voce.</dd></div>
+            <div><dt>Regia</dt><dd>Si apre la seconda parte: la trinciatura del mais al tramonto, poi l'addetto con il gilet Meridoro. La domanda è il titolo grande; «Cosa ti offriamo?» entra in oro sulla domanda della voce.</dd></div>
+            <div><dt>Riprese</dt><dd>Fonni 2:46 · Generico 0:15 (verticale)</dd></div>
           </dl>
         </div>
       </article>
 
       <!-- 7 ─────────────────────────────────────────────────────────── -->
       <article class="beat">
-        <div class="frame vt s7 sabbia" tabindex="0" role="button" aria-label="Scena 7, rivedi animazione">
+        <div class="frame vt s7 foot" style="background:url(assets/clips/sc07.jpg) center/cover" tabindex="0" role="button" aria-label="Scena 7, rivedi animazione">
           <div class="stage">
+            <video class="bg" src="assets/clips/sc07.mp4" poster="assets/clips/sc07.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video><span class="scrim"></span>
             <div class="ttl">
-              <p class="num c-campagna a-up" style="--d:.1s">01</p>
+              <p class="num c-oro a-up" style="--d:.1s">01</p>
               <p class="h a-up" style="--d:.4s">Un listino dedicato e ribassato</p>
             </div>
-            <img class="illu fade-y a-zoom" style="--d:.5s" src="assets/img/stalle-moderne-campagna.png" alt="" aria-hidden="true">
-            <img class="pa a-fade" style="--d:.3s" src="assets/loghi/produttori-arborea.png" alt="Produttori Arborea">
+            <img class="pa a-fade" style="--d:.4s" src="assets/loghi/produttori-arborea-bianco.png" alt="Produttori Arborea">
           </div>
           <span class="tc">7 · 0:38–0:41</span><span class="replay">↻ Rivedi</span>
         </div>
@@ -441,22 +417,23 @@ footer{padding:var(--pa-space-xl) 0 var(--pa-space-3xl);font-size:13px;color:var
           <dl>
             <div><dt>A schermo</dt><dd>01 · «Un listino dedicato e ribassato»</dd></div>
             <div><dt>Voce</dt><dd class="vo">Un listino dedicato e ribassato.</dd></div>
-            <div><dt>Regia</dt><dd>Fondo sabbia. I cinque vantaggi hanno tutti la stessa impaginazione: numero grande, titolo, un'illustrazione, marchio in piede; i fondi alternano sabbia e campagna. Qui il magazzino con le balle e il trattore («stalle moderne»), in campagna.</dd></div>
+            <div><dt>Regia</dt><dd>I cinque vantaggi hanno tutti la stessa impaginazione: numero in oro, titolo, una ripresa a tutto frame, marchio in piede. Qui il magazzino con l'operatore che prepara il pallet.</dd></div>
+            <div><dt>Riprese</dt><dd>Generico 0:21 (verticale)</dd></div>
           </dl>
         </div>
       </article>
 
       <!-- 8 ─────────────────────────────────────────────────────────── -->
       <article class="beat">
-        <div class="frame vt s8" tabindex="0" role="button" aria-label="Scena 8, rivedi animazione">
+        <div class="frame vt s8 foot" style="background:url(assets/clips/sc08.jpg) center/cover" tabindex="0" role="button" aria-label="Scena 8, rivedi animazione">
           <div class="stage">
+            <video class="bg" src="assets/clips/sc08.mp4" poster="assets/clips/sc08.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video><span class="scrim"></span>
             <div class="ttl">
               <p class="num c-oro a-up" style="--d:.1s">02</p>
               <p class="h a-up" style="--d:.4s">Materie prime e mangimi a condizioni vantaggiose</p>
               <p class="p a-up" style="--d:2.8s">Con elevati standard qualitativi.</p>
             </div>
-            <img class="illu fade-y a-zoom" style="--d:.6s" src="assets/img/campi-e-balle-oro.png" alt="" aria-hidden="true">
-            <img class="pa a-fade" style="--d:.3s" src="assets/loghi/produttori-arborea-bianco.png" alt="Produttori Arborea">
+            <img class="pa a-fade" style="--d:.4s" src="assets/loghi/produttori-arborea-bianco.png" alt="Produttori Arborea">
           </div>
           <span class="tc">8 · 0:41–0:48</span><span class="replay">↻ Rivedi</span>
         </div>
@@ -465,22 +442,23 @@ footer{padding:var(--pa-space-xl) 0 var(--pa-space-3xl);font-size:13px;color:var
           <dl>
             <div><dt>A schermo</dt><dd>02 · «Materie prime e mangimi a condizioni vantaggiose» · «Con elevati standard qualitativi.»</dd></div>
             <div><dt>Voce</dt><dd class="vo">Condizioni vantaggiose per l'acquisto di materie prime e mangimi zootecnici con elevati standard qualitativi.</dd></div>
-            <div><dt>Regia</dt><dd>Fondo campagna, numero in oro. I campi con le balle di fieno («campi e balle»), in oro.</dd></div>
+            <div><dt>Regia</dt><dd>Il mangime nel carro miscelatore, poi i silos con i pallet pronti.</dd></div>
+            <div><dt>Riprese</dt><dd>Fonni 2:59 · Generico 0:28 (verticale)</dd></div>
           </dl>
         </div>
       </article>
 
       <!-- 9 ─────────────────────────────────────────────────────────── -->
       <article class="beat">
-        <div class="frame vt s9 sabbia" tabindex="0" role="button" aria-label="Scena 9, rivedi animazione">
+        <div class="frame vt s9 foot" style="background:url(assets/clips/sc09.jpg) center/cover" tabindex="0" role="button" aria-label="Scena 9, rivedi animazione">
           <div class="stage">
+            <video class="bg" src="assets/clips/sc09.mp4" poster="assets/clips/sc09.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video><span class="scrim"></span>
             <div class="ttl">
-              <p class="num c-campagna a-up" style="--d:.1s">03</p>
+              <p class="num c-oro a-up" style="--d:.1s">03</p>
               <p class="h a-up" style="--d:.4s">Consulenze tecniche gratuite</p>
               <p class="p a-up" style="--d:1.8s">Per supportare la tua azienda.</p>
             </div>
-            <img class="illu fade-y a-zoom" style="--d:.6s" src="assets/img/cooperazione-campagna.png" alt="" aria-hidden="true">
-            <img class="pa a-fade" style="--d:.3s" src="assets/loghi/produttori-arborea.png" alt="Produttori Arborea">
+            <img class="pa a-fade" style="--d:.4s" src="assets/loghi/produttori-arborea-bianco.png" alt="Produttori Arborea">
           </div>
           <span class="tc">9 · 0:48–0:52</span><span class="replay">↻ Rivedi</span>
         </div>
@@ -489,21 +467,22 @@ footer{padding:var(--pa-space-xl) 0 var(--pa-space-3xl);font-size:13px;color:var
           <dl>
             <div><dt>A schermo</dt><dd>03 · «Consulenze tecniche gratuite» · «Per supportare la tua azienda.»</dd></div>
             <div><dt>Voce</dt><dd class="vo">Consulenze tecniche gratuite per supportare la tua azienda.</dd></div>
-            <div><dt>Regia</dt><dd>Fondo sabbia. Il tecnico col tablet e l'agricoltore in mezzo al campo (illustrazione «cooperazione»), in campagna.</dd></div>
+            <div><dt>Regia</dt><dd>L'unica ripresa dell'elenco con un lavoro tecnico è il laboratorio: la ragazza alla linea. Vedi i punti da confermare.</dd></div>
+            <div><dt>Riprese</dt><dd>70 anni 2:11</dd></div>
           </dl>
         </div>
       </article>
 
       <!-- 10 ────────────────────────────────────────────────────────── -->
       <article class="beat">
-        <div class="frame vt s10" tabindex="0" role="button" aria-label="Scena 10, rivedi animazione">
+        <div class="frame vt s10 foot" style="background:url(assets/clips/sc10.jpg) center/cover" tabindex="0" role="button" aria-label="Scena 10, rivedi animazione">
           <div class="stage">
+            <video class="bg" src="assets/clips/sc10.mp4" poster="assets/clips/sc10.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video><span class="scrim"></span>
             <div class="ttl">
               <p class="num c-oro a-up" style="--d:.1s">04</p>
               <p class="h a-up" style="--d:.4s">Conferire vitelli e prodotti agricoli alla Cooperativa</p>
             </div>
-            <img class="illu fade-y a-zoom" style="--d:.6s" src="assets/img/mucche-oro.png" alt="" aria-hidden="true">
-            <img class="pa a-fade" style="--d:.3s" src="assets/loghi/produttori-arborea-bianco.png" alt="Produttori Arborea">
+            <img class="pa a-fade" style="--d:.4s" src="assets/loghi/produttori-arborea-bianco.png" alt="Produttori Arborea">
           </div>
           <span class="tc">10 · 0:52–0:57</span><span class="replay">↻ Rivedi</span>
         </div>
@@ -512,25 +491,27 @@ footer{padding:var(--pa-space-xl) 0 var(--pa-space-3xl);font-size:13px;color:var
           <dl>
             <div><dt>A schermo</dt><dd>04 · «Conferire vitelli e prodotti agricoli alla Cooperativa»</dd></div>
             <div><dt>Voce</dt><dd class="vo">La possibilità di conferire vitelli e prodotti agricoli alla Cooperativa.</dd></div>
-            <div><dt>Regia</dt><dd>Fondo campagna, numero in oro. Le vacche che guardano in camera (illustrazione «mucche»), in oro.</dd></div>
+            <div><dt>Regia</dt><dd>Il vitello in primo piano su «vitelli», poi il magazzino con le cassette dei prodotti su «prodotti agricoli».</dd></div>
+            <div><dt>Riprese</dt><dd>Fonni 3:45 · Cooperativa 0:52</dd></div>
           </dl>
         </div>
       </article>
 
       <!-- 11 ────────────────────────────────────────────────────────── -->
       <article class="beat">
-        <div class="frame vt s11 sabbia" tabindex="0" role="button" aria-label="Scena 11, rivedi animazione">
+        <div class="frame vt s11 foot" style="background:url(assets/clips/sc11.jpg) center/cover" tabindex="0" role="button" aria-label="Scena 11, rivedi animazione">
           <div class="stage">
+            <video class="bg" src="assets/clips/sc11.mp4" poster="assets/clips/sc11.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video><span class="scrim"></span>
             <div class="ttl">
-              <p class="num c-campagna a-up" style="--d:.1s">05</p>
+              <p class="num c-oro a-up" style="--d:.1s">05</p>
               <p class="h a-up" style="--d:.4s">Le nostre Organizzazioni di Produttori</p>
             </div>
             <div class="ops">
-              <div class="op a-up" style="--d:3.4s"><img src="assets/img/angurie-campagna.png" alt=""><b>OP Ortofrutta</b></div>
-              <div class="op a-up" style="--d:4.4s"><img src="assets/img/patate-novelle-campagna.png" alt=""><b>OP Patate</b></div>
-              <div class="op a-up" style="--d:5.3s"><img src="assets/img/bovino-campagna.png" alt=""><b>OP Carne</b></div>
+              <p class="op a-up" style="--d:2.4s">OP Ortofrutta</p>
+              <p class="op a-up" style="--d:3.6s">OP Patate</p>
+              <p class="op a-up" style="--d:4.8s">OP Carne</p>
             </div>
-            <img class="pa a-fade" style="--d:.3s" src="assets/loghi/produttori-arborea.png" alt="Produttori Arborea">
+            <img class="pa a-fade" style="--d:.4s" src="assets/loghi/produttori-arborea-bianco.png" alt="Produttori Arborea">
           </div>
           <span class="tc">11 · 0:57–1:04</span><span class="replay">↻ Rivedi</span>
         </div>
@@ -539,7 +520,8 @@ footer{padding:var(--pa-space-xl) 0 var(--pa-space-3xl);font-size:13px;color:var
           <dl>
             <div><dt>A schermo</dt><dd>05 · «Le nostre Organizzazioni di Produttori» · OP Ortofrutta · OP Patate · OP Carne</dd></div>
             <div><dt>Voce</dt><dd class="vo">La possibilità di aderire alle nostre Organizzazioni di Produttori: OP Ortofrutta, OP Patate e OP Carne.</dd></div>
-            <div><dt>Regia</dt><dd>Fondo sabbia. Le tre OP entrano una alla volta mentre la voce le nomina, ognuna con la sua illustrazione del DS in campagna: angurie, patate, bovino.</dd></div>
+            <div><dt>Regia</dt><dd>Un'inquadratura per ogni OP, mentre la voce le nomina e i nomi entrano uno alla volta: il campo (Ortofrutta), le patate tra le foglie (Patate), la stalla (Carne).</dd></div>
+            <div><dt>Riprese</dt><dd>Spot Novelle 0:00 · Spot Novelle 0:03 · Cooperativa 0:17</dd></div>
           </dl>
         </div>
       </article>
@@ -548,8 +530,9 @@ footer{padding:var(--pa-space-xl) 0 var(--pa-space-3xl);font-size:13px;color:var
 
       <!-- 12 ────────────────────────────────────────────────────────── -->
       <article class="beat">
-        <div class="frame s12" tabindex="0" role="button" aria-label="Scena 12, rivedi animazione">
+        <div class="frame s12 foot" style="background:url(assets/clips/sc12.jpg) center/cover" tabindex="0" role="button" aria-label="Scena 12, rivedi animazione">
           <div class="stage">
+            <video class="bg" src="assets/clips/sc12.mp4" poster="assets/clips/sc12.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video><span class="scrim"></span>
             <div class="ttl">
               <p class="h a-up" style="--d:.2s">Vuoi entrare a far parte di Produttori Arborea?</p>
               <p class="p a-up" style="--d:3s">Diventare socio è semplice: contattaci per ricevere tutte le informazioni.</p>
@@ -568,7 +551,8 @@ footer{padding:var(--pa-space-xl) 0 var(--pa-space-3xl);font-size:13px;color:var
           <dl>
             <div><dt>A schermo</dt><dd>«Vuoi entrare a far parte di Produttori Arborea?» · «Diventare socio è semplice: contattaci per ricevere tutte le informazioni.» · telefono, email, sito</dd></div>
             <div><dt>Voce</dt><dd class="vo">Vuoi entrare a far parte di Produttori Arborea? Diventare socio è semplice: contattaci per ricevere tutte le informazioni sulle modalità di adesione e sulla documentazione necessaria.</dd></div>
-            <div><dt>Regia</dt><dd>Fondo campagna, solo testo: è la scena da leggere e ricordare. I contatti entrano uno alla volta e restano a schermo fino alla chiusura; il sito è sottolineato, come le call to action del design system.</dd></div>
+            <div><dt>Regia</dt><dd>La sede di Produttori Arborea in un lento volo di drone, quasi coperta dalla velatura campagna: è la scena da leggere e ricordare. I contatti entrano uno alla volta; il sito è sottolineato, come le call to action del design system.</dd></div>
+            <div><dt>Riprese</dt><dd>Camion 0:38 (verticale)</dd></div>
           </dl>
         </div>
       </article>
@@ -631,12 +615,13 @@ footer{padding:var(--pa-space-xl) 0 var(--pa-space-3xl);font-size:13px;color:var
       <div class="card"><h3>Durata</h3><p>Con il testo integrale il video dura circa 1:19. Per reel e storie si può ricavare anche una versione da 30 secondi: i cinque vantaggi e i contatti, senza la presentazione dei marchi.</p></div>
       <div class="card"><h3>Formato</h3><p>Lo storyboard è in verticale 9:16, come la versione social del video punti vendita. Se serve anche per YouTube, sito o schermi in sede, facciamo pure il 16:9.</p></div>
       <div class="card"><h3>Testi a schermo</h3><p>La voce legge il testo parola per parola. I testi a schermo lo accorciano per restare leggibili sul telefono, per esempio «Il mondo dell'ortofrutta» o «Materie prime e mangimi a condizioni vantaggiose». Ditemi se preferite altre parole.</p></div>
+      <div class="card"><h3>Scena 9, consulenze tecniche</h3><p>Nell'elenco non c'è un tecnico in azienda o in stalla. Abbiamo messo la ragazza alla linea del laboratorio, che per il video Primoverde era stata tolta perché di un altro reparto. Se avete una ripresa di un tecnico con un socio, la mettiamo al suo posto.</p></div>
       <div class="card"><h3>Loghi in chiusura</h3><p>Su fondo campagna i tre marchi sono tutti bianchi, così si leggono allo stesso modo. In alternativa la chiusura va su fondo sabbia, con ogni marchio nel suo colore.</p></div>
     </div>
   </div>
 </section>
 
-<footer><div class="wrap">Storyboard · Grafica dal design system Produttori Arborea · Illustrazioni e marchi del cliente · Voce e musica da realizzare dopo l'approvazione</div></footer>
+<footer><div class="wrap">Storyboard · Grafica dal design system Produttori Arborea · Riprese e marchi del cliente · Voce e musica da realizzare dopo l'approvazione</div></footer>
 
 <script>
 (function(){
@@ -659,12 +644,17 @@ footer{padding:var(--pa-space-xl) 0 var(--pa-space-3xl);font-size:13px;color:var
     if (!animToggle.checked) return;
     f.classList.remove('play', 'static'); void f.offsetWidth; f.classList.add('play');
     f.querySelectorAll('.count').forEach(count);
+    var v = f.querySelector('video.bg');
+    if (v){ v.currentTime = 0; var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }
   }
   function setStatic(list){
     (list || frames).forEach(function(f){ f.classList.remove('play'); f.classList.add('static');
+      var v = f.querySelector('video.bg'); if (v) v.pause();
       f.querySelectorAll('.count').forEach(function(c){ c.textContent = c.dataset.to; }); });
   }
-  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) play(e.target); }); }, {threshold: .5});
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+    if (e.isIntersecting) play(e.target);
+    else { var v = e.target.querySelector('video.bg'); if (v) v.pause(); } }); }, {threshold: .5});
   frames.forEach(function(f){
     io.observe(f);
     f.addEventListener('click', function(){ play(f); });
