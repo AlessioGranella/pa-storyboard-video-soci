@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Storyboard video campagna soci · Produttori Arborea</title>
+
+<style>
+/* ── Font del cliente ─────────────────────────────────────────────────── */
+@font-face{font-family:"Fredoka";src:url("assets/fonts/fredoka-latin.woff2") format("woff2");font-weight:300 700;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:"Roboto Flex";src:url("assets/fonts/robotoflex-latin.woff2") format("woff2");font-weight:100 1000;font-display:swap}
+
+/* ── Token Produttori Arborea (main palette del brandbook) ────────────── */
+:root{
+  --pa-oro:#D7B46A; --pa-campagna:#004928; --pa-sabbia:#FFF7F1; --pa-bianco:#FFFFFF;
+  --pa-foglia:#95C11F; --pa-carne:#8D1926; --pa-ferro:#535A60; --pa-argento:#B6C0C6; --pa-notte:#000E1E;
+
+  --title:"Fredoka",system-ui,sans-serif;
+  --text:"Roboto Flex",-apple-system,"Helvetica Neue",Arial,sans-serif;
+
+  --pa-space-xs:8px; --pa-space-s:12px; --pa-space-m:16px; --pa-space-l:24px;
+  --pa-space-xl:32px; --pa-space-2xl:48px; --pa-space-3xl:64px;
+  --pa-radius-m:16px; --pa-radius-l:24px; --pa-radius-pill:999px;
+  --pa-endorser-ratio:5;
+
+  --max:1440px; --pad:40px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--pa-sabbia);color:var(--pa-notte);font-family:var(--text);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+@media (max-width:720px){:root{--pad:16px}}
+
+/* ── Testata ──────────────────────────────────────────────────────────── */
+.masthead{background:var(--pa-campagna);color:var(--pa-sabbia);padding:var(--pa-space-3xl) 0 56px}
+.masthead .wrap{display:flex;flex-direction:column;gap:var(--pa-space-l)}
+.masthead .logo-pa{width:220px;height:auto}
+.eyebrow{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--pa-oro)}
+h1{font-family:var(--title);font-weight:500;font-size:clamp(34px,4.4vw,60px);line-height:1.1;max-width:20ch;color:var(--pa-sabbia)}
+.masthead p.sub{font-size:17px;max-width:68ch;color:var(--pa-sabbia);opacity:.88}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--pa-space-s);margin-top:var(--pa-space-xs)}
+.meta div{background:rgba(255,247,241,.08);border-radius:var(--pa-radius-m);padding:var(--pa-space-m) 18px}
+.meta dt{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--pa-oro);margin-bottom:6px}
+.meta dd{font-size:15px;line-height:1.35;color:var(--pa-sabbia)}
+
+/* ── Impostazione ─────────────────────────────────────────────────────── */
+.intro{padding:var(--pa-space-2xl) 0 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--pa-space-m)}
+.card{background:var(--pa-bianco);border-radius:var(--pa-radius-m);padding:var(--pa-space-l);display:flex;flex-direction:column;gap:var(--pa-space-xs)}
+.card h3{font-family:var(--title);font-weight:500;font-size:19px;line-height:1.25;color:var(--pa-campagna)}
+.card p{font-size:15px}
+
+/* ── Barra strumenti ──────────────────────────────────────────────────── */
+.toolbar{background:var(--pa-sabbia);border-bottom:1px solid rgba(0,73,40,.18);position:sticky;top:0;z-index:10;margin-top:var(--pa-space-2xl)}
+.toolbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:var(--pa-space-m) var(--pa-space-l);padding-top:14px;padding-bottom:14px}
+.toolbar .label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--pa-ferro)}
+.toggle{display:inline-flex;align-items:center;gap:9px;cursor:pointer;user-select:none;font-size:14px}
+.toggle input{appearance:none;width:18px;height:18px;border:1.5px solid var(--pa-campagna);border-radius:5px;background:var(--pa-bianco);cursor:pointer;display:grid;place-content:center}
+.toggle input:checked{background:var(--pa-campagna)}
+.toggle input:checked::after{content:"";width:8px;height:8px;border-radius:2px;background:var(--pa-oro)}
+.toggle input:focus-visible{outline:2px solid var(--pa-oro);outline-offset:2px}
+.who{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.who input{font:inherit;font-size:14px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--pa-argento);background:var(--pa-bianco);min-width:200px}
+.toolbar button{font:inherit;font-size:14px;font-weight:600;padding:8px 16px;border-radius:10px;border:1.5px solid var(--pa-campagna);background:var(--pa-bianco);color:var(--pa-campagna);cursor:pointer}
+.toolbar button.pdf-all{background:var(--pa-campagna);color:var(--pa-sabbia)}
+.toolbar button:focus-visible,.who input:focus-visible{outline:2px solid var(--pa-oro);outline-offset:2px}
+.copied{font-size:13px;color:var(--pa-ferro)}
+
+/* ── Griglia scene ────────────────────────────────────────────────────── */
+.board{padding:var(--pa-space-2xl) 0 80px}
+.sec-h{font-family:var(--title);font-weight:500;font-size:28px;color:var(--pa-campagna);margin-bottom:var(--pa-space-xs)}
+.sec-sub{font-size:15px;color:var(--pa-ferro);margin-bottom:var(--pa-space-xl);max-width:70ch}
+.part{font-family:var(--title);font-weight:500;font-size:20px;color:var(--pa-campagna);grid-column:1 / -1;border-top:1px solid rgba(0,73,40,.18);padding-top:var(--pa-space-m);margin-top:var(--pa-space-s)}
+.part:first-child{border-top:0;padding-top:0;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px var(--pa-space-xl)}
+@media (max-width:1180px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+.beat{display:flex;flex-direction:column;min-width:0}
+
+/* ── Il frame 9:16 (1cqw = 10,8 px a 1080; altezza = 177,8cqw) ───────── */
+.frame{container-type:inline-size;position:relative;aspect-ratio:9/16;overflow:hidden;cursor:pointer;
+  border-radius:var(--pa-radius-l);background:var(--pa-campagna);color:var(--pa-sabbia)}
+.frame.sabbia{background:var(--pa-sabbia);color:var(--pa-campagna);box-shadow:inset 0 0 0 1px rgba(0,73,40,.15)}
+.frame.oro{background:var(--pa-oro);color:var(--pa-campagna)}
+.stage{position:absolute;inset:0}
+.tc{position:absolute;left:4cqw;top:3.6cqw;z-index:5;font-family:var(--text);font-size:2.6cqw;font-weight:600;letter-spacing:.06em;
+  color:var(--pa-sabbia);background:rgba(0,14,30,.55);padding:.6cqw 1.6cqw;border-radius:var(--pa-radius-m)}
+.replay{position:absolute;right:4cqw;top:3.6cqw;z-index:5;font-size:2.6cqw;font-weight:600;
+  color:var(--pa-sabbia);background:rgba(0,14,30,.55);padding:.6cqw 1.6cqw;border-radius:var(--pa-radius-m);opacity:0;transition:opacity .2s}
+.frame:hover .replay,.frame:focus-visible .replay{opacity:1}
+.frame:focus-visible{outline:3px solid var(--pa-oro);outline-offset:3px}
+
+/* Zone sicure dei social: testi da 22cqw dall'alto, marchio a 13cqw dal fondo */
+.ttl{position:absolute;left:8cqw;right:8cqw;top:22cqw;display:flex;flex-direction:column;gap:3.4cqw;z-index:2}
+.h{font-family:var(--title);font-weight:600;font-size:8.4cqw;line-height:1.02;text-transform:uppercase}
+.h.xl{font-size:10.4cqw}
+.p{font-family:var(--text);font-weight:500;font-size:4.6cqw;line-height:1.3}
+.k{font-family:var(--title);font-weight:600;font-size:4.4cqw;line-height:1.1;text-transform:uppercase;letter-spacing:.02em}
+.num{font-family:var(--title);font-weight:600;font-size:30cqw;line-height:.8}
+.c-oro{color:var(--pa-oro)} .c-sabbia{color:var(--pa-sabbia)} .c-campagna{color:var(--pa-campagna)}
+.pa{position:absolute;left:50%;bottom:13cqw;width:30cqw;height:auto;translate:-50% 0;z-index:2}
+.illu{position:absolute;height:auto;z-index:1}
+.fade-y{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 78%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 78%,transparent)}
+
+/* Lockup 5:1 — endorser = marchio / 5 (brandbook 2.3) */
+.lockup{position:absolute;left:50%;bottom:13cqw;translate:-50% 0;display:grid;justify-items:center;gap:3cqw;z-index:2}
+.lockup .b{display:block;width:var(--lw,54cqw);height:auto}
+.lockup .e{display:block;width:calc(var(--lw,54cqw) / var(--pa-endorser-ratio));height:auto}
+
+/* Animazioni: partono quando il frame riceve .play */
+.a-up,.a-fade,.a-in,.a-zoom{opacity:0}
+.play .a-up{animation:up .9s var(--ease) var(--d,0s) both}
+.play .a-fade{animation:fade 1.2s ease var(--d,0s) both}
+.play .a-in{animation:pop .6s cubic-bezier(.3,1.5,.5,1) var(--d,0s) both}
+.play .a-zoom{animation:zoom 6s ease-out var(--d,0s) both}
+.static .a-up,.static .a-fade,.static .a-in,.static .a-zoom{opacity:1;animation:none}
+.frame.on-air .replay{opacity:0}
+@keyframes up{from{opacity:0;transform:translateY(3cqw)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes zoom{from{opacity:0;transform:scale(1.08)}12%{opacity:1}to{opacity:1;transform:none}}
+
+/* Riprese a tutto frame + velatura campagna per titoli e marchio */
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:var(--pa-notte)}
+.scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(0,73,40,.92) 0,rgba(0,73,40,.72) 30%,rgba(0,73,40,0) 56%,rgba(0,14,30,0) 72%,rgba(0,14,30,.62) 100%)}
+.foot{color:var(--pa-sabbia)}
+.s3 .h{color:var(--pa-foglia)}
+.s4 .scrim{background:linear-gradient(to bottom,rgba(141,25,38,.92) 0,rgba(141,25,38,.7) 28%,rgba(141,25,38,0) 54%,rgba(0,14,30,0) 70%,rgba(0,14,30,.62) 100%)}
+.vt .ttl{gap:3cqw}
+.vt .num{font-size:24cqw}
+.ops{position:absolute;left:8cqw;right:8cqw;bottom:36cqw;display:flex;flex-direction:column;gap:3cqw;z-index:2}
+.op{font-family:var(--title);font-weight:600;font-size:8cqw;line-height:1;text-transform:uppercase;color:var(--pa-sabbia);
+  border-top:.4cqw solid rgba(255,247,241,.5);padding-top:3cqw}
+.s11 .scrim{background:linear-gradient(to bottom,rgba(0,73,40,.92) 0,rgba(0,73,40,.6) 34%,rgba(0,73,40,.2) 50%,rgba(0,14,30,.55) 66%,rgba(0,14,30,.8) 100%)}
+.s12 .scrim{background:linear-gradient(to bottom,rgba(0,73,40,.94) 0,rgba(0,73,40,.86) 66%,rgba(0,73,40,.6) 82%,rgba(0,14,30,.7) 100%)}
+
+/* S12 — call to action */
+.s12 .ttl{gap:4cqw}
+.contacts{position:absolute;left:8cqw;right:8cqw;top:104cqw;display:flex;flex-direction:column;gap:4.6cqw;z-index:2}
+.contacts p{font-family:var(--title);font-weight:500;font-size:6.6cqw;line-height:1;color:var(--pa-sabbia)}
+.contacts p.web{text-decoration:underline;text-decoration-thickness:.5cqw;text-underline-offset:1.4cqw;color:var(--pa-oro)}
+.contacts small{display:block;font-family:var(--text);font-weight:600;font-size:3cqw;letter-spacing:.08em;text-transform:uppercase;color:var(--pa-oro);margin-bottom:1.6cqw}
+
+/* S13 — chiusura */
+.s13 .main{position:absolute;left:50%;top:58cqw;width:64cqw;height:auto;translate:-50% 0}
+.s13 .row{position:absolute;left:8cqw;right:8cqw;top:112cqw;display:flex;justify-content:space-between;align-items:center;
+  border-top:.3cqw solid rgba(255,247,241,.35);padding-top:9cqw}
+.s13 .row img{height:auto;display:block}
+
+/* ── Schede testo ─────────────────────────────────────────────────────── */
+.info{padding-top:var(--pa-space-l);display:flex;flex-direction:column;gap:var(--pa-space-m)}
+.idx{font-family:var(--title);font-weight:500;font-size:21px;line-height:1.25;color:var(--pa-campagna)}
+.info dl{display:flex;flex-direction:column;gap:var(--pa-space-s);background:var(--pa-bianco);border-radius:var(--pa-radius-m);padding:var(--pa-space-l)}
+.info dl div{display:flex;flex-direction:column;gap:2px}
+.info dt{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--pa-ferro)}
+.info dd{font-size:15px;line-height:1.5}
+.info dd.vo{font-family:var(--title);font-size:17px;line-height:1.35;color:var(--pa-campagna)}
+.cmt{display:flex;flex-direction:column;gap:6px;margin-top:var(--pa-space-m)}
+.cmt label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--pa-ferro)}
+.cmt textarea{font:inherit;font-size:15px;min-height:84px;padding:12px 14px;border-radius:var(--pa-radius-m);border:1.5px solid var(--pa-argento);background:var(--pa-bianco);color:var(--pa-notte);resize:vertical}
+.cmt textarea:focus-visible{outline:3px solid var(--pa-oro);outline-offset:1px;border-color:var(--pa-campagna)}
+.cmt .saved{font-size:12px;color:var(--pa-ferro);min-height:1em}
+.copy-out{position:fixed;inset:10% 10%;z-index:20;background:var(--pa-bianco);border-radius:var(--pa-radius-l);padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,14,30,.3)}
+.copy-out textarea{flex:1;font:inherit;padding:12px}
+.copy-out button{align-self:flex-end;font:inherit;font-weight:600;padding:8px 18px;border-radius:10px;border:0;background:var(--pa-campagna);color:var(--pa-sabbia);cursor:pointer}
+.pdf-head,.pdf-note{display:none}
+
+/* ── Sezioni finali ───────────────────────────────────────────────────── */
+.panel{padding:var(--pa-space-2xl) 0;border-top:1px solid rgba(0,73,40,.15)}
+.panel h2{font-family:var(--title);font-weight:500;font-size:28px;color:var(--pa-campagna);margin-bottom:var(--pa-space-l)}
+.script{background:var(--pa-bianco);border-radius:var(--pa-radius-m);padding:var(--pa-space-xl);display:flex;flex-direction:column;gap:var(--pa-space-m);max-width:90ch}
+.script h3{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--pa-ferro);margin-top:var(--pa-space-s)}
+.script h3:first-child{margin-top:0}
+.script p,.script li{font-size:16px}
+.script ul{padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+footer{padding:var(--pa-space-xl) 0 var(--pa-space-3xl);font-size:13px;color:var(--pa-ferro)}
+
+/* PDF dei commenti: una pagina per ogni scena commentata */
+@page{size:A4 landscape;margin:14mm}
+@media print{
+  body.print-one > *:not(main){display:none !important}
+  body.print-one .sec-h,body.print-one .sec-sub,body.print-one .part{display:none}
+  body.print-one .beat:not(.printing){display:none !important}
+  body.print-one .grid{display:block}
+  body.print-one .beat.printing{break-before:page;display:grid;grid-template-columns:70mm minmax(0,1fr);gap:8mm;margin:0;align-items:start}
+  body.print-one .beat.printing.pdf-first{break-before:auto}
+  body.print-one .cmt,body.print-one .replay{display:none !important}
+  body.print-one .pdf-head{display:flex;justify-content:space-between;grid-column:1 / -1;font-size:10pt;color:var(--pa-ferro);border-bottom:1px solid var(--pa-argento);padding-bottom:3mm}
+  body.print-one .pdf-note{display:block;grid-column:1 / -1;border-left:4px solid var(--pa-oro);padding:3mm 5mm;background:#FBF4E6}
+  body.print-one .pdf-note p:first-child{font-size:9pt;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--pa-ferro)}
+  body.print-one .pdf-note p:last-child{font-size:12pt;white-space:pre-wrap}
+  body.print-one .info{padding-top:0}
+  body.print-one .frame{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.print-one .bg{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <img class="logo-pa" src="assets/loghi/produttori-arborea-bianco.png" alt="Produttori Arborea">
+    <p class="eyebrow">Produttori Arborea · Campagna soci · Storyboard · Bozza 3 · con le riprese</p>
+    <h1>Diventa socio: il video della campagna</h1>
+    <p class="sub">Il video per la campagna soci, costruito come quello dei punti vendita agrozootecnici, ma con le riprese della cooperativa a tutto schermo al posto delle illustrazioni. Solo inquadrature degli intervalli dell'elenco frame, nessuna ripetuta. Identità corporate: velatura campagna per titoli e marchio, chiusura su fondo campagna, i tre marchi ognuno nel suo colore. La voce legge il testo della cooperativa parola per parola, mentre i testi a schermo lo riprendono in forma breve.</p>
+    <dl class="meta">
+      <div><dt>Durata stimata</dt><dd>1:19 col testo integrale</dd></div>
+      <div><dt>Formato</dt><dd>Verticale 9:16 · 1080×1920</dd></div>
+      <div><dt>Scene</dt><dd>13, in tre parti come il testo · 26 inquadrature</dd></div>
+      <div><dt>Voce proposta</dt><dd>Simone Grimaldi, la stessa del video punti vendita</dd></div>
+      <div><dt>Musica</dt><dd>Acustica strumentale, finale sul logo</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <div class="cards">
+      <div class="card"><h3>Il racconto</h3><p>Tre parti, come nel testo: chi siamo, con i tre marchi; perché diventare soci, un vantaggio per scena; come diventare soci, con i contatti. Chiude il marchio Produttori Arborea con i tre marchi sotto.</p></div>
+      <div class="card"><h3>La grafica</h3><p>Lo stesso linguaggio del video punti vendita: titoli Fredoka maiuscoli in alto a sinistra, marchio in piede, fondi pieni alternati, niente etichette a pillola. Sulle riprese una velatura campagna tiene leggibili testi e marchio. I marchi di segmento compaiono da soli, senza il marchio Produttori Arborea sotto.</p></div>
+      <div class="card"><h3>Le riprese</h3><p>Dai video della cooperativa, solo negli intervalli dell'elenco frame, con il marchio giusto per ogni scena. Escluse le riprese con il vecchio logo a coccarda e le altre già scartate per i video precedenti. Le orizzontali sono ritagliate in verticale, le più corte rallentate. Ogni frame qui sotto riproduce la sua clip.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="toolbar">
+  <div class="wrap">
+    <label class="toggle"><input type="checkbox" id="animToggle" checked> Anima i frame</label>
+    <span class="label">Commenti</span>
+    <label class="who">Il tuo nome <input type="text" id="whoName" autocomplete="name" placeholder="per firmare i commenti"></label>
+    <button type="button" class="pdf-all" id="pdfAll">Scarica PDF dei commenti</button>
+    <button type="button" id="copyAll">Copia il testo</button>
+    <span class="copied" id="copied" aria-live="polite"></span>
+  </div>
+</div>
+
+<main class="board">
+  <div class="wrap">
+    <h2 class="sec-h">Scena per scena</h2>
+    <p class="sec-sub">Clic su un frame per rivedere clip e animazione. I tempi sono stimati sulla lettura del testo: si fissano quando c'è la voce.</p>
+    <div class="grid" id="grid">
+
+      <p class="part">Parte 1 · Chi siamo</p>
+
+      <!-- 1 ─────────────────────────────────────────────────────────── -->
+      <article class="beat">
+        <div class="frame s1 foot" style="background:url(assets/clips/sc01.jpg) center/cover" tabindex="0" role="button" aria-label="Scena 1, rivedi animazione">
+          <div class="stage">
+            <video class="bg" src="assets/clips/sc01.mp4" poster="assets/clips/sc01.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video><span class="scrim"></span>
+            <div class="ttl">
+              <p class="num c-oro a-up count" style="--d:.2s" data-from="1900" data-to="1955" data-d=".3" data-t="1.6">1955</p>
+              <p class="h a-up" style="--d:.9s">Al fianco di agricoltori e allevatori</p>
+            </div>
+            <img class="pa a-fade" style="--d:.4s" src="assets/loghi/produttori-arborea-bianco.png" alt="Produttori Arborea">
+          </div>
+          <span class="tc">1 · 0:00–0:05</span><span class="replay">↻ Rivedi</span>
+        </div>
+        <div class="info">
+          <p class="idx">01 · Dal 1955</p>
+          <dl>
+            <div><dt>A schermo</dt><dd>1955 · «Al fianco di agricoltori e allevatori» · marchio Produttori Arborea in piede</dd></div>
+            <div><dt>Voce</dt><dd class="vo">Dal 1955, Produttori Arborea è al fianco di agricoltori e allevatori.</dd></div>
+            <div><dt>Regia</dt><dd>Foto d'archivio dal video «70 anni»: contadini nel grano, poi la stalla. Lento movimento di camera su ogni foto. L'anno sale fino al 1955 in oro, poi entra il titolo. Velatura campagna in alto per i testi, marchio della cooperativa in piede.</dd></div>
+            <div><dt>Riprese</dt><dd>70 anni, foto storiche 0:00–1:00 (0:00 e 0:39)</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- 2 ─────────────────────────────────────────────────────────── -->
+      <article class="beat">
+        <div class="frame s2 foot" style="background:url(assets/clips/sc02.jpg) center/cover" tabindex="0" role="button" aria-label="Scena 2, rivedi animazione">
+          <div class="stage">
+            <video class="bg" src="assets/clips/sc02.mp4" poster="assets/clips/sc02.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video><span class="scrim"></span>
+            <div class="ttl">
+              <p class="h a-up" style="--d:.2s">Una cooperativa per le aziende agricole e zootecniche</p>
+              <p class="p a-up" style="--d:2.6s">Oggi in tutta l'isola, con tre brand.</p>
+            </div>
+            <img class="pa a-fade" style="--d:.4s" src="assets/loghi/produttori-arborea-bianco.png" alt="Produttori Arborea">
+          </div>
+          <span class="tc">2 · 0:05–0:14</span><span class="replay">↻ Rivedi</span>
+        </div>
+        <div class="info">
+          <p class="idx">02 · La cooperativa</p>
+          <dl>
+            <div><dt>A schermo</dt><dd>«Una cooperativa per le aziende agricole e zootecniche» · «Oggi in tutta l'isola, con tre brand.» · la Sardegna con Arborea</dd></div>
+            <div><dt>Voce</dt><dd class="vo">Una cooperativa nata per sostenere il lavoro delle aziende agricole e zootecniche, che oggi opera in tutta l'isola attraverso tre brand:</dd></div>
+            <div><dt>Regia</dt><dd>Quattro inquadrature sulle parole della voce: Arborea dal drone, le mani che selezionano le patate («agricole»), l'agnellino («zootecniche»), la sede dall'alto su «in tutta l'isola».</dd></div>
+            <div><dt>Riprese</dt><dd>70 anni 1:35 · 70 anni 2:04 · Spot Fiberfeed 0:11 · 70 anni 2:28</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- 3 ─────────────────────────────────────────────────────────── -->
+      <article class="beat">
+        <div class="frame s3 foot" style="background:url(assets/clips/sc03.jpg) center/cover" tabindex="0" role="button" aria-label="Scena 3, rivedi animazione">
+          <div class="stage">
+            <video class="bg" src="assets/clips/sc03.mp4" poster="assets/clips/sc03.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video><span class="scrim"></span>
+            <div class="ttl">
+              <p class="h a-up" style="--d:.3s">Il mondo dell'ortofrutta</p>
+            </div>
+            <div class="lockup a-fade" style="--d:.2s">
+              <img class="b" src="assets/loghi/primoverde-bianco.png" alt="Primoverde">
+            </div>
+          </div>
+          <span class="tc">3 · 0:14–0:18</span><span class="replay">↻ Rivedi</span>
+        </div>
+        <div class="info">
+          <p class="idx">03 · Primoverde</p>
+          <dl>
+            <div><dt>A schermo</dt><dd>«Il mondo dell'ortofrutta» · pomodori · marchio Primoverde</dd></div>
+            <div><dt>Voce</dt><dd class="vo">Primoverde, dedicato al mondo dell'ortofrutta.</dd></div>
+            <div><dt>Regia</dt><dd>La carota tirata fuori dalla terra, poi insalate e radicchio. Titolo in foglia, il colore di Primoverde; marchio Primoverde bianco in piede, da solo.</dd></div>
+            <div><dt>Riprese</dt><dd>70 anni 1:32 · 70 anni 2:42</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- 4 ─────────────────────────────────────────────────────────── -->
+      <article class="beat">
+        <div class="frame s4 foot" style="background:url(assets/clips/sc04.jpg) center/cover" tabindex="0" role="button" aria-label="Scena 4, rivedi animazione">
+          <div class="stage">
+            <video class="bg" src="assets/clips/sc04.mp4" poster="assets/clips/sc04.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video><span class="scrim"></span>
+            <div class="ttl">
+              <p class="h a-up" style="--d:.3s">La filiera della carne bovina</p>
+            </div>
+            <div class="lockup a-fade" style="--d:.2s;--lw:46cqw">
+              <img class="b" src="assets/loghi/rossopregio-bianco.png" alt="Rossopregio">
+            </div>
+          </div>
+          <span class="tc">4 · 0:18–0:22</span><span class="replay">↻ Rivedi</span>
+        </div>
+        <div class="info">
+          <p class="idx">04 · Rossopregio</p>
+          <dl>
+            <div><dt>A schermo</dt><dd>«La filiera della carne bovina» · limousine · marchio Rossopregio</dd></div>
+            <div><dt>Voce</dt><dd class="vo">Rossopregio, espressione della filiera della carne bovina.</dd></div>
+            <div><dt>Regia</dt><dd>I bovini alla mangiatoia, poi gli allevamenti dall'alto. Velatura carne in alto, il colore di Rossopregio; marchio Rossopregio bianco in piede, da solo.</dd></div>
+            <div><dt>Riprese</dt><dd>Fonni 3:41 · Generico 0:40 (verticale)</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- 5 ─────────────────────────────────────────────────────────── -->
+      <article class="beat">
+        <div class="frame s5 foot" style="background:url(assets/clips/sc05.jpg) center/cover" tabindex="0" role="button" aria-label="Scena 5, rivedi animazione">
+          <div class="stage">
+            <video class="bg" src="assets/clips/sc05.mp4" poster="assets/clips/sc05.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video><span class="scrim"></span>
+            <div class="ttl">
+              <p class="h c-oro a-up" style="--d:.3s">Agricoltura e zootecnia</p>
+              <p class="p a-up" style="--d:2.6s">Mangimi, materie prime e servizi dedicati.</p>
+            </div>
+            <div class="lockup a-fade" style="--d:.2s;--lw:56cqw">
+              <img class="b" src="assets/loghi/meridoro.png" alt="Meridoro">
+            </div>
+          </div>
+          <span class="tc">5 · 0:22–0:30</span><span class="replay">↻ Rivedi</span>
+        </div>
+        <div class="info">
+          <p class="idx">05 · Meridoro</p>
+          <dl>
+            <div><dt>A schermo</dt><dd>«Agricoltura e zootecnia» · «Mangimi, materie prime e servizi dedicati.» · bovina da latte · marchio Meridoro</dd></div>
+            <div><dt>Voce</dt><dd class="vo">Meridoro, il punto di riferimento per l'agricoltura e la zootecnia, con mangimi, materie prime e servizi dedicati.</dd></div>
+            <div><dt>Regia</dt><dd>Magazzino dei mangimi, sacchi Fiberfeed, il camion Meridoro, le mani nel fieno. Titolo in oro; marchio Meridoro in oro in piede, da solo.</dd></div>
+            <div><dt>Riprese</dt><dd>70 anni 2:05 · Generico 0:18 · Generico 0:34 · Spot Fiberfeed 0:09</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <p class="part">Parte 2 · Perché diventare soci</p>
+
+      <!-- 6 ─────────────────────────────────────────────────────────── -->
+      <article class="beat">
+        <div class="frame s6 foot" style="background:url(assets/clips/sc06.jpg) center/cover" tabindex="0" role="button" aria-label="Scena 6, rivedi animazione">
+          <div class="stage">
+            <video class="bg" src="assets/clips/sc06.mp4" poster="assets/clips/sc06.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video><span class="scrim"></span>
+            <div class="ttl">
+              <p class="h xl a-up" style="--d:.2s">Perché diventare soci?</p>
+              <p class="p a-up" style="--d:1.6s">Più opportunità e vantaggi concreti per la propria attività.</p>
+              <p class="k c-oro a-up" style="--d:6.4s">Cosa ti offriamo?</p>
+            </div>
+            <img class="pa a-fade" style="--d:.4s" src="assets/loghi/produttori-arborea-bianco.png" alt="Produttori Arborea">
+          </div>
+          <span class="tc">6 · 0:30–0:38</span><span class="replay">↻ Rivedi</span>
+        </div>
+        <div class="info">
+          <p class="idx">06 · Perché diventare soci</p>
+          <dl>
+            <div><dt>A schermo</dt><dd>«Perché diventare soci?» · «Più opportunità e vantaggi concreti per la propria attività.» · «Cosa ti offriamo?»</dd></div>
+            <div><dt>Voce</dt><dd class="vo">Diventare socio di Produttori Arborea significa avere più opportunità e vantaggi concreti per la propria attività. Cosa ti offriamo?</dd></div>
+            <div><dt>Regia</dt><dd>Si apre la seconda parte: la trinciatura del mais al tramonto, poi l'addetto con il gilet Meridoro. La domanda è il titolo grande; «Cosa ti offriamo?» entra in oro sulla domanda della voce.</dd></div>
+            <div><dt>Riprese</dt><dd>Fonni 2:46 · Generico 0:15 (verticale)</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- 7 ─────────────────────────────────────────────────────────── -->
+      <article class="beat">
+        <div class="frame vt s7 foot" style="background:url(assets/clips/sc07.jpg) center/cover" tabindex="0" role="button" aria-label="Scena 7, rivedi animazione">
+          <div class="stage">
+            <video class="bg" src="assets/clips/sc07.mp4" poster="assets/clips/sc07.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video><span class="scrim"></span>
+            <div class="ttl">
+              <p class="num c-oro a-up" style="--d:.1s">01</p>
+              <p class="h a-up" style="--d:.4s">Un listino dedicato e ribassato</p>
+            </div>
+            <img class="pa a-fade" style="--d:.4s" src="assets/loghi/produttori-arborea-bianco.png" alt="Produttori Arborea">
+          </div>
+          <span class="tc">7 · 0:38–0:41</span><span class="replay">↻ Rivedi</span>
+        </div>
+        <div class="info">
+          <p class="idx">07 · Vantaggio 1, il listino</p>
+          <dl>
+            <div><dt>A schermo</dt><dd>01 · «Un listino dedicato e ribassato»</dd></div>
+            <div><dt>Voce</dt><dd class="vo">Un listino dedicato e ribassato.</dd></div>
+            <div><dt>Regia</dt><dd>I cinque vantaggi hanno tutti la stessa impaginazione: numero in oro, titolo, una ripresa a tutto frame, marchio in piede. Qui il magazzino con l'operatore che prepara il pallet.</dd></div>
+            <div><dt>Riprese</dt><dd>Generico 0:21 (verticale)</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- 8 ─────────────────────────────────────────────────────────── -->
+      <article class="beat">
+        <div class="frame vt s8 foot" style="background:url(assets/clips/sc08.jpg) center/cover" tabindex="0" role="button" aria-label="Scena 8, rivedi animazione">
+          <div class="stage">
+            <video class="bg" src="assets/clips/sc08.mp4" poster="assets/clips/sc08.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video><span class="scrim"></span>
+            <div class="ttl">
+              <p class="num c-oro a-up" style="--d:.1s">02</p>
+              <p class="h a-up" style="--d:.4s">Materie prime e mangimi a condizioni vantaggiose</p>
+              <p class="p a-up" style="--d:2.8s">Con elevati standard qualitativi.</p>
+            </div>
+            <img class="pa a-fade" style="--d:.4s" src="assets/loghi/produttori-arborea-bianco.png" alt="Produttori Arborea">
+          </div>
+          <span class="tc">8 · 0:41–0:48</span><span class="replay">↻ Rivedi</span>
+        </div>
+        <div class="info">
+          <p class="idx">08 · Vantaggio 2, materie prime e mangimi</p>
+          <dl>
+            <div><dt>A schermo</dt><dd>02 · «Materie prime e mangimi a condizioni vantaggiose» · «Con elevati standard qualitativi.»</dd></div>
+            <div><dt>Voce</dt><dd class="vo">Condizioni vantaggiose per l'acquisto di materie prime e mangimi zootecnici con elevati standard qualitativi.</dd></div>
+            <div><dt>Regia</dt><dd>Il mangime nel carro miscelatore, poi i silos con i pallet pronti.</dd></div>
+            <div><dt>Riprese</dt><dd>Fonni 2:59 · Generico 0:28 (verticale)</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- 9 ─────────────────────────────────────────────────────────── -->
+      <article class="beat">
+        <div class="frame vt s9 foot" style="background:url(assets/clips/sc09.jpg) center/cover" tabindex="0" role="button" aria-label="Scena 9, rivedi animazione">
+          <div class="stage">
+            <video class="bg" src="assets/clips/sc09.mp4" poster="assets/clips/sc09.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video><span class="scrim"></span>
+            <div class="ttl">
+              <p class="num c-oro a-up" style="--d:.1s">03</p>
+              <p class="h a-up" style="--d:.4s">Consulenze tecniche gratuite</p>
+              <p class="p a-up" style="--d:1.8s">Per supportare la tua azienda.</p>
+            </div>
+            <img class="pa a-fade" style="--d:.4s" src="assets/loghi/produttori-arborea-bianco.png" alt="Produttori Arborea">
+          </div>
+          <span class="tc">9 · 0:48–0:52</span><span class="replay">↻ Rivedi</span>
+        </div>
+        <div class="info">
+          <p class="idx">09 · Vantaggio 3, le consulenze</p>
+          <dl>
+            <div><dt>A schermo</dt><dd>03 · «Consulenze tecniche gratuite» · «Per supportare la tua azienda.»</dd></div>
+            <div><dt>Voce</dt><dd class="vo">Consulenze tecniche gratuite per supportare la tua azienda.</dd></div>
+            <div><dt>Regia</dt><dd>L'unica ripresa dell'elenco con un lavoro tecnico è il laboratorio: la ragazza alla linea. Vedi i punti da confermare.</dd></div>
+            <div><dt>Riprese</dt><dd>70 anni 2:11</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- 10 ────────────────────────────────────────────────────────── -->
+      <article class="beat">
+        <div class="frame vt s10 foot" style="background:url(assets/clips/sc10.jpg) center/cover" tabindex="0" role="button" aria-label="Scena 10, rivedi animazione">
+          <div class="stage">
+            <video class="bg" src="assets/clips/sc10.mp4" poster="assets/clips/sc10.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video><span class="scrim"></span>
+            <div class="ttl">
+              <p class="num c-oro a-up" style="--d:.1s">04</p>
+              <p class="h a-up" style="--d:.4s">Conferire vitelli e prodotti agricoli alla Cooperativa</p>
+            </div>
+            <img class="pa a-fade" style="--d:.4s" src="assets/loghi/produttori-arborea-bianco.png" alt="Produttori Arborea">
+          </div>
+          <span class="tc">10 · 0:52–0:57</span><span class="replay">↻ Rivedi</span>
+        </div>
+        <div class="info">
+          <p class="idx">10 · Vantaggio 4, il conferimento</p>
+          <dl>
+            <div><dt>A schermo</dt><dd>04 · «Conferire vitelli e prodotti agricoli alla Cooperativa»</dd></div>
+            <div><dt>Voce</dt><dd class="vo">La possibilità di conferire vitelli e prodotti agricoli alla Cooperativa.</dd></div>
+            <div><dt>Regia</dt><dd>Il vitello in primo piano su «vitelli», poi il magazzino con le cassette dei prodotti su «prodotti agricoli».</dd></div>
+            <div><dt>Riprese</dt><dd>Fonni 3:45 · Cooperativa 0:52</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- 11 ────────────────────────────────────────────────────────── -->
+      <article class="beat">
+        <div class="frame vt s11 foot" style="background:url(assets/clips/sc11.jpg) center/cover" tabindex="0" role="button" aria-label="Scena 11, rivedi animazione">
+          <div class="stage">
+            <video class="bg" src="assets/clips/sc11.mp4" poster="assets/clips/sc11.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video><span class="scrim"></span>
+            <div class="ttl">
+              <p class="num c-oro a-up" style="--d:.1s">05</p>
+              <p class="h a-up" style="--d:.4s">Le nostre Organizzazioni di Produttori</p>
+            </div>
+            <div class="ops">
+              <p class="op a-up" style="--d:2.4s">OP Ortofrutta</p>
+              <p class="op a-up" style="--d:3.6s">OP Patate</p>
+              <p class="op a-up" style="--d:4.8s">OP Carne</p>
+            </div>
+            <img class="pa a-fade" style="--d:.4s" src="assets/loghi/produttori-arborea-bianco.png" alt="Produttori Arborea">
+          </div>
+          <span class="tc">11 · 0:57–1:04</span><span class="replay">↻ Rivedi</span>
+        </div>
+        <div class="info">
+          <p class="idx">11 · Vantaggio 5, le OP</p>
+          <dl>
+            <div><dt>A schermo</dt><dd>05 · «Le nostre Organizzazioni di Produttori» · OP Ortofrutta · OP Patate · OP Carne</dd></div>
+            <div><dt>Voce</dt><dd class="vo">La possibilità di aderire alle nostre Organizzazioni di Produttori: OP Ortofrutta, OP Patate e OP Carne.</dd></div>
+            <div><dt>Regia</dt><dd>Un'inquadratura per ogni OP, mentre la voce le nomina e i nomi entrano uno alla volta: il campo (Ortofrutta), le patate tra le foglie (Patate), la stalla (Carne).</dd></div>
+            <div><dt>Riprese</dt><dd>Spot Novelle 0:00 · Spot Novelle 0:03 · Cooperativa 0:17</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <p class="part">Parte 3 · Come diventare soci</p>
+
+      <!-- 12 ────────────────────────────────────────────────────────── -->
+      <article class="beat">
+        <div class="frame s12 foot" style="background:url(assets/clips/sc12.jpg) center/cover" tabindex="0" role="button" aria-label="Scena 12, rivedi animazione">
+          <div class="stage">
+            <video class="bg" src="assets/clips/sc12.mp4" poster="assets/clips/sc12.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video><span class="scrim"></span>
+            <div class="ttl">
+              <p class="h a-up" style="--d:.2s">Vuoi entrare a far parte di Produttori Arborea?</p>
+              <p class="p a-up" style="--d:3s">Diventare socio è semplice: contattaci per ricevere tutte le informazioni.</p>
+            </div>
+            <div class="contacts">
+              <p class="a-up" style="--d:5.6s"><small>Telefono</small>0783 80321</p>
+              <p class="a-up" style="--d:6.2s"><small>Email</small>info@produttoriarborea.it</p>
+              <p class="web a-up" style="--d:6.8s">produttoriarborea.it</p>
+            </div>
+            <img class="pa a-fade" style="--d:.3s" src="assets/loghi/produttori-arborea-bianco.png" alt="Produttori Arborea">
+          </div>
+          <span class="tc">12 · 1:04–1:15</span><span class="replay">↻ Rivedi</span>
+        </div>
+        <div class="info">
+          <p class="idx">12 · Come diventare soci</p>
+          <dl>
+            <div><dt>A schermo</dt><dd>«Vuoi entrare a far parte di Produttori Arborea?» · «Diventare socio è semplice: contattaci per ricevere tutte le informazioni.» · telefono, email, sito</dd></div>
+            <div><dt>Voce</dt><dd class="vo">Vuoi entrare a far parte di Produttori Arborea? Diventare socio è semplice: contattaci per ricevere tutte le informazioni sulle modalità di adesione e sulla documentazione necessaria.</dd></div>
+            <div><dt>Regia</dt><dd>La sede di Produttori Arborea in un lento volo di drone, quasi coperta dalla velatura campagna: è la scena da leggere e ricordare. I contatti entrano uno alla volta; il sito è sottolineato, come le call to action del design system.</dd></div>
+            <div><dt>Riprese</dt><dd>Camion 0:38 (verticale)</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- 13 ────────────────────────────────────────────────────────── -->
+      <article class="beat">
+        <div class="frame s13" tabindex="0" role="button" aria-label="Scena 13, rivedi animazione">
+          <div class="stage">
+            <img class="main a-in" style="--d:.2s" src="assets/loghi/produttori-arborea-bianco.png" alt="Produttori Arborea">
+            <div class="row">
+              <img class="a-up" style="--d:1s;width:25cqw" src="assets/loghi/primoverde-bianco.png" alt="Primoverde">
+              <img class="a-up" style="--d:1.3s;width:22cqw" src="assets/loghi/rossopregio-bianco.png" alt="Rossopregio">
+              <img class="a-up" style="--d:1.6s;width:26cqw" src="assets/loghi/meridoro-bianco.png" alt="Meridoro">
+            </div>
+          </div>
+          <span class="tc">13 · 1:15–1:19</span><span class="replay">↻ Rivedi</span>
+        </div>
+        <div class="info">
+          <p class="idx">13 · Chiusura</p>
+          <dl>
+            <div><dt>A schermo</dt><dd>marchio Produttori Arborea · Primoverde, Rossopregio, Meridoro</dd></div>
+            <div><dt>Voce</dt><dd class="vo">(solo musica)</dd></div>
+            <div><dt>Regia</dt><dd>Fondo campagna, come l'apertura. Il marchio della cooperativa grande al centro; sotto, separati da un filetto, i tre marchi di segmento in fila, tutti bianchi. La musica chiude sul logo.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</main>
+
+<section class="panel">
+  <div class="wrap">
+    <h2>Il testo della cooperativa</h2>
+    <div class="script">
+      <h3>Scena 1 · Chi siamo</h3>
+      <p>Dal 1955, Produttori Arborea è al fianco di agricoltori e allevatori. Una cooperativa nata per sostenere il lavoro delle aziende agricole e zootecniche, che oggi opera in tutta l'isola attraverso tre brand: Primoverde, dedicato al mondo dell'ortofrutta. Rossopregio, espressione della filiera della carne bovina. Meridoro, il punto di riferimento per l'agricoltura e la zootecnia, con mangimi, materie prime e servizi dedicati.</p>
+      <h3>Scena 2 · Perché diventare soci?</h3>
+      <p>Diventare socio di Produttori Arborea significa avere più opportunità e vantaggi concreti per la propria attività. Cosa ti offriamo?</p>
+      <ul>
+        <li>Un listino dedicato e ribassato.</li>
+        <li>Condizioni vantaggiose per l'acquisto di materie prime e mangimi zootecnici con elevati standard qualitativi.</li>
+        <li>Consulenze tecniche gratuite per supportare la tua azienda.</li>
+        <li>La possibilità di conferire vitelli e prodotti agricoli alla Cooperativa.</li>
+        <li>La possibilità di aderire alle nostre Organizzazioni di Produttori: OP Ortofrutta, OP Patate e OP Carne.</li>
+      </ul>
+      <h3>Scena 3 · Come diventare socio e call to action</h3>
+      <p>Vuoi entrare a far parte di Produttori Arborea? Diventare socio è semplice: contattaci per ricevere tutte le informazioni sulle modalità di adesione e sulla documentazione necessaria.</p>
+      <h3>Chiusura</h3>
+      <p>Logo corporate + tre loghi.</p>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="wrap">
+    <h2>Punti da confermare</h2>
+    <div class="cards">
+      <div class="card"><h3>Contatti nella scena 12</h3><p>Abbiamo messo i contatti generali della cooperativa: 0783 80321, info@produttoriarborea.it e il sito. Se per i nuovi soci c'è un ufficio, un numero o un'email dedicati, mettiamo quelli. Si può aggiungere anche un QR verso una pagina del sito sulla campagna soci.</p></div>
+      <div class="card"><h3>Durata</h3><p>Con il testo integrale il video dura circa 1:19. Per reel e storie si può ricavare anche una versione da 30 secondi: i cinque vantaggi e i contatti, senza la presentazione dei marchi.</p></div>
+      <div class="card"><h3>Formato</h3><p>Lo storyboard è in verticale 9:16, come la versione social del video punti vendita. Se serve anche per YouTube, sito o schermi in sede, facciamo pure il 16:9.</p></div>
+      <div class="card"><h3>Testi a schermo</h3><p>La voce legge il testo parola per parola. I testi a schermo lo accorciano per restare leggibili sul telefono, per esempio «Il mondo dell'ortofrutta» o «Materie prime e mangimi a condizioni vantaggiose». Ditemi se preferite altre parole.</p></div>
+      <div class="card"><h3>Scena 9, consulenze tecniche</h3><p>Nell'elenco non c'è un tecnico in azienda o in stalla. Abbiamo messo la ragazza alla linea del laboratorio, che per il video Primoverde era stata tolta perché di un altro reparto. Se avete una ripresa di un tecnico con un socio, la mettiamo al suo posto.</p></div>
+      <div class="card"><h3>Loghi in chiusura</h3><p>Su fondo campagna i tre marchi sono tutti bianchi, così si leggono allo stesso modo. In alternativa la chiusura va su fondo sabbia, con ogni marchio nel suo colore.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Storyboard · Grafica dal design system Produttori Arborea · Riprese e marchi del cliente · Voce e musica da realizzare dopo l'approvazione</div></footer>
+
+<script>
+(function(){
+  // ── riproduzione dei frame
+  var frames = Array.prototype.slice.call(document.querySelectorAll('.frame'));
+  var animToggle = document.getElementById('animToggle');
+  function count(el){
+    var from = +(el.dataset.from || 0), to = +el.dataset.to, d = +el.dataset.d * 1000, t = +el.dataset.t * 1000;
+    var t0 = performance.now();
+    el.textContent = from;
+    (function step(now){
+      var k = Math.min(1, Math.max(0, (now - t0 - d) / t));
+      k = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(from + (to - from) * k);
+      if (k < 1 && el.closest('.frame').classList.contains('play')) requestAnimationFrame(step);
+      else if (k >= 1) el.textContent = to;
+    })(t0);
+  }
+  function play(f){
+    if (!animToggle.checked) return;
+    f.classList.remove('play', 'static'); void f.offsetWidth; f.classList.add('play');
+    f.querySelectorAll('.count').forEach(count);
+    var v = f.querySelector('video.bg');
+    if (v){ v.currentTime = 0; var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }
+  }
+  function setStatic(list){
+    (list || frames).forEach(function(f){ f.classList.remove('play'); f.classList.add('static');
+      var v = f.querySelector('video.bg'); if (v) v.pause();
+      f.querySelectorAll('.count').forEach(function(c){ c.textContent = c.dataset.to; }); });
+  }
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+    if (e.isIntersecting) play(e.target);
+    else { var v = e.target.querySelector('video.bg'); if (v) v.pause(); } }); }, {threshold: .5});
+  frames.forEach(function(f){
+    io.observe(f);
+    f.addEventListener('click', function(){ play(f); });
+    f.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); play(f); } });
+  });
+  animToggle.addEventListener('change', function(){ animToggle.checked ? frames.forEach(play) : setStatic(); });
+  // ?statico mostra lo stato finale di ogni frame (stampa, controllo)
+  if (location.search.indexOf('statico') > -1){ animToggle.checked = false; setStatic(); }
+
+  // ── commenti: uno per scena, salvati nel browser di chi scrive; «Scarica PDF» li raccoglie tutti
+  var store = {
+    get: function(k){ try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } },
+    set: function(k, v){ try { localStorage.setItem(k, v); return true; } catch(e){ return false; } }
+  };
+  var PFX = 'pa-video-soci:';
+  var who = document.getElementById('whoName');
+  who.value = store.get(PFX + 'nome');
+  who.addEventListener('input', function(){ store.set(PFX + 'nome', who.value.trim()); });
+  var today = function(){ return new Date().toLocaleDateString('it-IT', {day:'numeric', month:'long', year:'numeric'}); };
+  var beats = Array.prototype.slice.call(document.querySelectorAll('.beat'));
+  var sceneTitle = function(beat){ return 'Scena ' + beat.querySelector('.idx').textContent.trim(); };
+  beats.forEach(function(beat, i){
+    var key = PFX + 'scena-' + i, id = 'cmt-' + i;
+    var box = document.createElement('div'); box.className = 'cmt';
+    box.innerHTML = '<label for="' + id + '">Commento · scena ' + (i + 1) + '</label>' +
+      '<textarea id="' + id + '" placeholder="Scrivi qui cosa cambiare in questa scena"></textarea>' +
+      '<span class="saved" aria-live="polite"></span>';
+    beat.querySelector('.info').appendChild(box);
+    var ta = box.querySelector('textarea'), saved = box.querySelector('.saved');
+    ta.value = store.get(key);
+    if (ta.value) saved.textContent = 'Salvato in questo browser';
+    ta.addEventListener('input', function(){
+      saved.textContent = store.set(key, ta.value) ? 'Salvato in questo browser' : 'Non salvato: scarica il PDF prima di chiudere';
+    });
+  });
+  var commented = function(){ return beats.filter(function(b){ return b.querySelector('.cmt textarea').value.trim(); }); };
+  var copied = document.getElementById('copied');
+
+  document.getElementById('pdfAll').addEventListener('click', function(){
+    var list = commented();
+    if (!list.length){ copied.textContent = 'Nessun commento da scaricare'; return; }
+    var name = who.value.trim(), added = [];
+    setStatic(list.map(function(b){ return b.querySelector('.frame'); }));
+    list.forEach(function(beat, n){
+      var head = document.createElement('div'); head.className = 'pdf-head';
+      head.innerHTML = '<span></span><span><b></b></span>';
+      head.firstChild.textContent = 'Storyboard video campagna soci · commenti' + (name ? ' di ' + name : '') + ' · ' + today();
+      head.querySelector('b').textContent = sceneTitle(beat) + ' · ' + (n + 1) + '/' + list.length;
+      var note = document.createElement('div'); note.className = 'pdf-note';
+      note.innerHTML = '<p>Commento</p><p></p>';
+      note.lastChild.textContent = beat.querySelector('.cmt textarea').value.trim();
+      beat.insertBefore(head, beat.firstChild); beat.appendChild(note);
+      added.push(head, note);
+      beat.classList.add('printing'); if (n === 0) beat.classList.add('pdf-first');
+    });
+    var oldTitle = document.title;
+    document.title = 'Video-soci-storyboard-commenti' + (name ? '-' + name.replace(/\s+/g, '-') : '');
+    document.body.classList.add('print-one');
+    var done = function(){
+      window.removeEventListener('afterprint', done);
+      document.body.classList.remove('print-one');
+      list.forEach(function(b){ b.classList.remove('printing', 'pdf-first'); });
+      added.forEach(function(x){ x.remove(); });
+      document.title = oldTitle;
+    };
+    window.addEventListener('afterprint', done);
+    window.print();
+  });
+
+  document.getElementById('copyAll').addEventListener('click', function(){
+    var name = who.value.trim(), parts = commented().map(function(b){
+      return sceneTitle(b) + '\n' + b.querySelector('.cmt textarea').value.trim();
+    });
+    if (!parts.length){ copied.textContent = 'Nessun commento da copiare'; return; }
+    var text = 'Storyboard video campagna soci · commenti' + (name ? ' di ' + name : '') + ' · ' + today() +
+      '\n' + location.href.split('#')[0] + '\n\n' + parts.join('\n\n');
+    var fallback = function(){
+      var old = document.querySelector('.copy-out'); if (old) old.remove();
+      var p = document.createElement('div'); p.className = 'copy-out';
+      p.innerHTML = '<textarea readonly aria-label="Testo dei commenti"></textarea><button type="button">Chiudi</button>';
+      p.querySelector('textarea').value = text;
+      p.querySelector('button').addEventListener('click', function(){ p.remove(); });
+      document.body.appendChild(p); p.querySelector('textarea').select();
+      copied.textContent = 'Seleziona e copia il testo';
+    };
+    if (navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){
+        copied.textContent = parts.length + (parts.length === 1 ? ' commento copiato' : ' commenti copiati');
+      }, fallback);
+    } else fallback();
+  });
+})();
+</script>
+</body>
+</html>
